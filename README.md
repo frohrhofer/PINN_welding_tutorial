@@ -50,7 +50,7 @@ python generate_reference_data.py --verify        # reference solution + grid co
 python main.py -c config/scenario_1_data.yaml     # Step 1, about 10 s
 python main.py -c config/scenario_2_data_pde.yaml # Step 2, about 5 min
 python main.py -c config/scenario_3_physics.yaml  # Step 3, about 6 min
-python make_paper_figures.py                      # Figures 3 to 5
+python make_paper_figures.py                      # Figures 1, 3 to 5 and D1 to D4
 ```
 
 Training times refer to a laptop CPU (AMD Ryzen 7 PRO 5850U). Training overwrites the shipped weights in `results/`. The reference solution is also included in `data/`, so the first command is optional; it reproduces the file exactly.
@@ -62,15 +62,16 @@ All runs use a fixed random seed. Results are reproducible on the same machine a
 | Paper | Created by | File |
 | --- | --- | --- |
 | Table 1 | `main.py` (each step) | printed; `results/<scenario>/log.json`, key `evaluation` |
+| Figure 1 (problem setup, thermocouple signals) | `make_paper_figures.py` | `paper_figures/setup_plate.{png,pdf}`, `paper_figures/setup_signals.{png,pdf}` |
 | Figure 3 (thermocouples) | `make_paper_figures.py` | `paper_figures/thermocouples_comparison.{png,pdf}` |
 | Figure 4 (weld line) | `make_paper_figures.py` | `paper_figures/weldline_comparison.{png,pdf}` |
 | Figure 5 (temperature fields) | `make_paper_figures.py` | `paper_figures/fields_comparison.{png,pdf}` |
 | Table B3 (grid convergence) | `generate_reference_data.py --verify` | printed |
 | Table C5 (training strategies) | `main.py` with `config/studies/table_c5_*.yaml` | `results/studies/...` |
-| Figure D1 (learning curves, Step 1) | `main.py` | `results/scenario_1_data/learning_curves.png` |
-| Figures D2 to D4 (fields per step) | `main.py` | `results/<scenario>/fields.png` |
+| Figure D1 (learning curves, Step 1) | `make_paper_figures.py` | `paper_figures/appendix_learning_curves.{png,pdf}` |
+| Figures D2 to D4 (fields per step) | `make_paper_figures.py` | `paper_figures/appendix_fields_step{1,2,3}.{png,pdf}` |
 
-`main.py` additionally writes the thermocouple signals, the temperature along the weld line and the terms of the heat equation for each step.
+`main.py` additionally writes quick-look figures for each step to `results/<scenario>/`: learning curves, temperature fields, the thermocouple signals, the temperature along the weld line and the terms of the heat equation.
 
 ### Training-strategy study (Table C5) and longer training (Appendix D)
 
@@ -105,7 +106,7 @@ src/
   plotter.py                figures per scenario
 main.py                     trains (or loads) and evaluates one scenario
 generate_reference_data.py  computes and verifies the reference solution
-make_paper_figures.py       comparison figures of Section 2
+make_paper_figures.py       figures of the paper (Figures 1, 3 to 5 and D1 to D4)
 ```
 
 ## Changing the problem
